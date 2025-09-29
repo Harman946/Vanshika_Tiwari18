@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tesla Futuristic Design System - Competition Winner */
+
+@layer base {
+  :root {
+    /* Tesla Futuristic Color Palette */
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+    
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+    
+    /* Tesla Electric Blue Theme */
+    --primary: 197 100% 60%;
+    --primary-foreground: 0 0% 5%;
+    
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    
+    --accent: 197 100% 50%;
+    --accent-foreground: 0 0% 98%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 0 0% 20%;
+    --input: 0 0% 15%;
+    --ring: 197 100% 60%;
+    
+    --radius: 0.75rem;
+    
+    /* Tesla Specific Colors */
+    --tesla-red: 0 100% 50%;
+    --tesla-blue: 197 100% 60%;
+    --tesla-silver: 0 0% 75%;
+    --tesla-chrome: 0 0% 85%;
+    --tesla-glow: 197 100% 70%;
+    
+    /* Gradients */
+    --gradient-tesla: linear-gradient(135deg, hsl(var(--tesla-blue)), hsl(var(--tesla-glow)));
+    --gradient-dark: linear-gradient(135deg, hsl(0 0% 5%), hsl(0 0% 12%));
+    --gradient-chrome: linear-gradient(135deg, hsl(0 0% 75%), hsl(0 0% 95%));
+    
+    /* Shadows & Glows */
+    --shadow-tesla: 0 0 50px hsl(var(--tesla-blue) / 0.3);
+    --shadow-glow: 0 0 30px hsl(var(--tesla-glow) / 0.5);
+    --shadow-elegant: 0 20px 60px -20px hsla(0, 5%, 4%, 0.8);
+    
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  .light {
+    --background: 0 0% 50%;
+    --foreground: 0 0% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 0 0% 92%;
+    --border: 0 0% 88%;
+    --input: 0 0% 92%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--gradient-tesla);
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Tesla Glass Effect */
+  .tesla-glass {
+    background: rgba(14, 13, 13, 0.856);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(17, 16, 16, 0.421);
+  }
+  
+  /* Tesla Glow Effect */
+  .tesla-glow {
+    box-shadow: var(--shadow-tesla);
+  }
+  
+  /* Tesla Text Gradient */
+  .tesla-gradient-text {
+    background: var(--gradient-tesla);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Hover Animations */
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-elegant);
+  }
+  
+  /* Parallax Container */
+  .parallax {
+    transform-style: preserve-3d;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
